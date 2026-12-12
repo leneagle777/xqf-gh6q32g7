@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#d6246e">
+<title>Video naar tekst</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><div>
+<h1>Video naar tekst</h1>
+<p>Kies een video en krijg het transcript, klaar om te kopiëren. Alles gebeurt op je eigen apparaat: je video gaat nergens heen.</p>
+</div></header>
+
+<main id="main">
+<section class="panel">
+  <div id="drop" tabindex="0" role="button" aria-label="Kies een video">
+    <strong>Kies een video</strong> <span class="big"><br>of sleep hem hierheen (mp4, mov, webm, of een audiobestand)</span>
+    <span id="fname"></span>
+  </div>
+  <input type="file" id="file" accept="video/*,audio/*" hidden>
+  <div id="player" hidden>
+    <video id="vid" controls playsinline></video>
+    <div class="row gap-top">
+      <button id="snap">Screenshot van dit moment</button>
+      <span class="small">Pauzeer op het goede moment en tik.</span>
+    </div>
+    <div id="shots" class="gap-top"></div>
+  </div>
+</section>
+
+<section class="panel" id="side" hidden>
+  <div class="row end">
+    <label>Taal
+      <select id="lang">
+        <option value="">Automatisch herkennen</option>
+        <option value="nl">Nederlands</option>
+        <option value="en">Engels</option>
+        <option value="de">Duits</option>
+        <option value="fr">Frans</option>
+        <option value="es">Spaans</option>
+      </select>
+    </label>
+    <label>Kwaliteit
+      <select id="model">
+        <option value="onnx-community/whisper-small">Nauwkeurig</option>
+        <option value="onnx-community/whisper-base">Snel</option>
+      </select>
+    </label>
+    <button class="main" id="go">Maak transcript</button>
+  </div>
+
+  <div id="status" aria-live="polite">
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <div id="msg"></div>
+  </div>
+
+  <div id="result">
+    <div class="row between">
+      <h2>Transcript</h2>
+      <div class="row">
+        <button id="toggle">Alles tonen</button>
+        <button class="main" id="copy">Kopieer tekst</button>
+      </div>
+    </div>
+    <textarea id="out" spellcheck="false" aria-label="Transcript"></textarea>
+    <div class="row between">
+      <label class="check"><input type="checkbox" id="stamps"> Met tijdstempels</label>
+      <span class="small" id="count"></span>
+    </div>
+  </div>
+
+  <details id="histbox" hidden>
+    <summary>Eerdere transcripts</summary>
+    <ul id="hist"></ul>
+    <button id="clear" class="gap-top">Geschiedenis wissen</button>
+  </details>
+
+  <p class="small">De eerste keer wordt het spraakmodel gedownload (Snel ± 80 MB, Nauwkeurig ± 250 MB, liefst via wifi). Daarna staat het op je apparaat en werkt de app ook offline.</p>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
